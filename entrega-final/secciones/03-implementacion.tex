@@ -26,7 +26,8 @@ libro de puntos, y la confirmación de canjes con PIN.
 \subsection{Tecnologías}
 
 Kotlin, Android, Jetpack Compose, Navigation Compose, ViewModel con Flow, Room, DataStore, Retrofit,
-WorkManager, Ktor, Exposed y PostgreSQL. Las pruebas usan JUnit, Turbine, MockWebServer y work-testing.
+WorkManager, Ktor, Exposed y PostgreSQL. ZXing genera el QR del código de canje. Las pruebas usan JUnit,
+Turbine, MockWebServer, work-testing y Robolectric con Compose UI Test para las pantallas.
 Las pruebas del backend corren sobre Ktor \texttt{testApplication}.
 
 \subsection{Decisiones relevantes}
