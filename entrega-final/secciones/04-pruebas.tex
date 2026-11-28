@@ -6,11 +6,11 @@
 \toprule
 Suite & Alcance & Resultado \\
 \midrule
-Tests unitarios de la app & Reglas de puntos, casos de uso, repositorios, workers, ViewModels y escenarios de uso real & 207 tests. Corren en la JVM, sin emulador \\
+Tests unitarios de la app & Reglas de puntos, casos de uso, repositorios, workers, ViewModels y escenarios de uso real & 225 tests. Corren en la JVM, sin emulador \\
 Tests del backend & Autenticación, catálogo, canjes, uso con PIN, libro de puntos y concurrencia & 78 casos declarados \\
 Cobertura de \texttt{domain} & Umbral de 80 \% verificado por Kover en el CI & 100 \% de las líneas (medido con Kover el 19/11/2026). El CI falla si baja del 80 \% \\
 Tests instrumentados & Room, workers con work-testing y RNF04 & 17 de 17 aprobados en el emulador (Android 16, API 36) el 20/11/2026. En API 28 no se ejecutaron \\
-Tests de UI & Pantallas en cada estado y gesto de confirmación & No implementados: las pantallas se recorrieron a mano en el emulador (plan de pruebas manuales) \\
+Tests de UI & Inicio, Explorar, Detalle con y sin saldo, Código y Mis canjes, con ViewModels reales y repositorios falsos & 6 tests de Compose con Robolectric, en la JVM. Cada uno guarda una captura de la pantalla para compararla con Figma. El gesto de mantener presionado y TalkBack se prueban a mano \\
 \bottomrule
 \end{tabularx}
 

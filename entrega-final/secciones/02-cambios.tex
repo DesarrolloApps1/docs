@@ -24,3 +24,27 @@ así que la app mide ``tiempo sin uso, excluyendo los casos involuntarios más c
 justificada con una situación de uso real y probada de punta a punta (sección~\ref{sec:escenarios}).
 La preentrega preveía una semana de registro manual del equipo; se reemplazó por estos escenarios
 porque ningún integrante tiene un teléfono Android.
+
+\subsection{Pantallas frente al diseño de Figma}
+
+Las pantallas de la app siguen los 27 frames de Figma: la tarjeta verde con el saldo y el anillo del
+día en Inicio, el buscador y los chips de Explorar, la cabecera de color del detalle, el código con QR
+sobre fondo verde y Mis canjes separado en activos y anteriores. Para mostrar el ícono de cada premio,
+el backend agrega la categoría del comercio al catálogo. Algunas diferencias quedaron a propósito:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\linewidth}{@{}L L L@{}}
+\toprule
+Pantalla & Figma & App y motivo \\
+\midrule
+Inicio & Siempre hay una meta & Si el usuario no eligió una, se sugiere el premio más barato que todavía no alcanza. Así la tarjeta de meta aparece desde el primer día \\
+Detalle & ``Quedan 8 para hoy'' & ``Hasta 8 canjes por día''. El stock restante lo calcula el servidor al canjear, con el premio bloqueado; mostrarlo exigiría consultarlo en cada apertura y podría quedar viejo sin conexión \\
+Detalle & ``Palermo · a 350 m'' & Barrio y dirección, con ``Ver en mapa''. La distancia se ve en Explorar, que es donde se pide la ubicación \\
+Código & Solo ``Listo'' & Se suma ``Entregar al comercio'', el paso con el PIN del cajero que se agregó en la entrega final \\
+Mis canjes & Canje pendiente en amarillo & No existe, porque el canje requiere conexión (tabla anterior) \\
+Explorar & Mapa siempre visible & El mapa necesita la API key de Google Maps. Sin la clave la pantalla es la misma, sin el mapa, y la lista sigue ordenada por distancia o de la A a la Z \\
+\bottomrule
+\end{tabularx}
+\caption{Diferencias entre las pantallas de Figma y la app.}
+\end{table}
