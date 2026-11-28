@@ -1,0 +1,50 @@
+\section{Cambios respecto de la preentrega}
+
+Durante el desarrollo algunas decisiones cambiaron. Cada cambio figura acá con su motivo.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\linewidth}{@{}L L L@{}}
+\toprule
+Tema & Preentrega & Entrega final \\
+\midrule
+Detección de pausas & Un trabajo periódico lee los eventos cada 15 minutos & Android guarda los eventos aunque la app no corra. La app los lee después desde el último checkpoint, así que no se pierde ninguna pausa \\
+Confianza en el teléfono & El teléfono informaba el saldo & El servidor lleva un libro de movimientos con el total de cada día, valida el tope y define el saldo que se puede gastar \\
+Canje sin conexión & Un canje sin red quedaba pendiente & El canje requiere conexión, porque el código lo genera el servidor. Sin red no se descuenta ningún punto \\
+Uso del código & Sin paso de confirmación del comercio & El comercio confirma la entrega con su PIN. El uso es atómico y admite 5 intentos \\
+Pausas involuntarias & Toda pausa con el teléfono bloqueado sumaba & Se agregan reglas: tope de 3 h por pausa y no suma si otra app tenía un servicio activo \\
+Tile de break declarado & No existía & Un tile de ajustes rápidos permite declarar el break y recibir un bonus de 10 \% \\
+\bottomrule
+\end{tabularx}
+\caption{Principales cambios y su motivo.}
+\end{table}
+
+La promesa del producto también cambió. Ninguna señal del teléfono prueba que una pausa sea voluntaria,
+así que la app mide ``tiempo sin uso, excluyendo los casos involuntarios más comunes''. Cada regla está
+justificada con una situación de uso real y probada de punta a punta (sección~\ref{sec:escenarios}).
+La preentrega preveía una semana de registro manual del equipo; se reemplazó por estos escenarios
+porque ningún integrante tiene un teléfono Android.
+
+\subsection{Pantallas frente al diseño de Figma}
+
+Las pantallas de la app siguen los 27 frames de Figma: la tarjeta verde con el saldo y el anillo del
+día en Inicio, el buscador y los chips de Explorar, la cabecera de color del detalle, el código con QR
+sobre fondo verde y Mis canjes separado en activos y anteriores. Para mostrar el ícono de cada premio,
+el backend agrega la categoría del comercio al catálogo. Algunas diferencias quedaron a propósito:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\linewidth}{@{}L L L@{}}
+\toprule
+Pantalla & Figma & App y motivo \\
+\midrule
+Inicio & Siempre hay una meta & Si el usuario no eligió una, se sugiere el premio más barato que todavía no alcanza. Así la tarjeta de meta aparece desde el primer día \\
+Detalle & ``Quedan 8 para hoy'' & ``Hasta 8 canjes por día''. El stock restante lo calcula el servidor al canjear, con el premio bloqueado; mostrarlo exigiría consultarlo en cada apertura y podría quedar viejo sin conexión \\
+Detalle & ``Palermo · a 350 m'' & Barrio y dirección, con ``Ver en mapa''. La distancia se ve en Explorar, que es donde se pide la ubicación \\
+Código & Solo ``Listo'' & Se suma ``Entregar al comercio'', el paso con el PIN del cajero que se agregó en la entrega final \\
+Mis canjes & Canje pendiente en amarillo & No existe, porque el canje requiere conexión (tabla anterior) \\
+Explorar & Mapa siempre visible & El mapa necesita la API key de Google Maps. Sin la clave la pantalla es la misma, sin el mapa, y la lista sigue ordenada por distancia o de la A a la Z \\
+\bottomrule
+\end{tabularx}
+\caption{Diferencias entre las pantallas de Figma y la app.}
+\end{table}

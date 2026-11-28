@@ -1,0 +1,34 @@
+\section{Limitaciones y trabajo pendiente}
+
+\subsection{Limitaciones conocidas}
+
+\begin{itemize}
+\item Una app modificada puede informar hasta 240 puntos por día y cuenta. La verificación de integridad
+del dispositivo (Play Integrity) queda como trabajo futuro.
+\item Canjear y confirmar una entrega requieren conexión. Sin red, el usuario ve el aviso y no se
+descuenta ningún punto.
+\item La notificación de una pausa puede demorarse. Los puntos no se pierden, pero el aviso depende de que
+Android permita que la app corra.
+\item No hay pagos reales. Los comercios y los premios son datos de ejemplo.
+\item Las reglas de pausas involuntarias son una aproximación y no cubren todos los casos posibles.
+Están justificadas con 16 escenarios de uso real (sección~\ref{sec:escenarios}), pero no se compararon
+con el comportamiento de personas reales. Sus valores son parámetros, así que se pueden ajustar sin
+cambiar el código.
+\item Ningún integrante tiene un teléfono Android, así que la app se probó en el emulador. No se probó
+en marcas con ahorro de batería propio (por ejemplo Xiaomi o Samsung), que pueden demorar todavía más
+el aviso, ni se midió el consumo real de batería.
+\item La regla del servicio activo usa eventos que existen desde Android 10. En Android 9 no se aplica.
+\item En un teléfono sin bloqueo de pantalla, la pausa termina al prenderse la pantalla, aunque sea por una
+notificación: sin bloqueo, Android no distingue mirar la notificación de usar el teléfono.
+\end{itemize}
+
+\subsection{Pendiente}
+
+\begin{itemize}
+\item El mapa de Explorar necesita una API key de Google Maps en \texttt{local.properties}; sin ella se
+muestra solo la lista, ordenada por distancia o de la A a la Z.
+\item Pruebas en dispositivos reales y en Android 9, medición de batería y de arranque en frío.
+\item Revisión con TalkBack y prueba con usuarios. Los tests de UI cubren las pantallas principales en la
+JVM, pero no reemplazan el uso con un lector de pantalla real.
+\item Validación de las reglas con el comportamiento de personas reales.
+\end{itemize}
