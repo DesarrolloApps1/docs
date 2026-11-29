@@ -21,5 +21,11 @@ const term = (x, y, w, h, title, lines, o = {}) => pos('term', x, y, w, h,
 const row = (x, y, w, h, cols, cells, o = {}) => pos('row', x, y, w, h,
   cells.map((c) => `<div>${c}</div>`).join(''), { ...o, s: `grid-template-columns:${cols}` });
 
+// captura de pantalla del teléfono (720x1600). cap: epígrafe debajo
+const phone = (x, y, w, src, cap, o = {}) => pos('shot phone', x, y, w, 0,
+  `<img src="${src}" alt="">${cap ? `<div class="cap">${cap}</div>` : ''}`, o);
+
 const SLIDES = [];
-const S = (ch, kicker, title, ...html) => SLIDES.push({ ch, kicker, title, html: html.join('') });
+// WHO: quién habla en las diapositivas que siguen (se ve arriba a la derecha)
+let WHO = '';
+const S = (ch, kicker, title, ...html) => SLIDES.push({ ch, kicker, title, who: WHO, html: html.join('') });
