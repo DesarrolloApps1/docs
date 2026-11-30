@@ -18,8 +18,7 @@ S(0, 'Agenda', 'Quién presenta qué',
   row(110, 420, 1700, 100, '360px 1fr', ['<b>Abril</b>', 'Problema y funcionalidades'], { at: 0, d: .1 }),
   row(110, 530, 1700, 100, '360px 1fr', ['<b>Joaquín</b>', 'Arquitectura, calidad y viabilidad comercial'], { at: 0, d: .2 }),
   row(110, 640, 1700, 100, '360px 1fr', ['<b>Valentín</b>', 'Detección de pausas, pruebas, impacto social y privacidad'], { at: 0, d: .3 }),
-  row(110, 750, 1700, 100, '360px 1fr', ['<b>Juan</b>', 'Backend, riesgos y próximos pasos'], { at: 0, d: .4 }),
-  row(110, 860, 1700, 100, '360px 1fr', ['<b>Abril</b>', 'Cierre'], { at: 0, d: .5 }),
+  row(110, 750, 1700, 100, '360px 1fr', ['<b>Juan</b>', 'Backend, riesgos, próximos pasos y cierre'], { at: 0, d: .4 }),
 );
 
 // ── 1. Problema y propuesta · Abril ─────────────────────────────────────
@@ -222,7 +221,7 @@ S(7, 'Backend', 'Concurrencia y seguridad',
   box(980, 590, 830, 220, 'Contraseñas y tokens<small>bcrypt, nunca en texto plano (hay un test que lo verifica); JWT firmado</small>', { c: 'card', at: 1, d: .15 }),
 );
 
-// ── 8. Cierre · Juan y Abril ────────────────────────────────────────────
+// ── 8. Cierre · Juan ────────────────────────────────────────────
 WHO = 'Juan';
 S(8, 'Riesgos', 'Lo que falta, y cómo seguimos',
   row(110, 320, 1700, 86, '560px 1fr', ['Riesgo', 'Cómo lo resolvemos'], { c: 'th', at: 0 }),
@@ -232,7 +231,6 @@ S(8, 'Riesgos', 'Lo que falta, y cómo seguimos',
   txt(110, 760, 1700, '<b>Piloto</b> con 1 o 2 comercios → <b>medir</b> canjes y pausas → <b>precio</b> con los comercios → <b class="amb">escalar</b>', { at: 1, c: 'center' }),
 );
 
-WHO = 'Abril';
 S(8, 'Cierre', 'Bienestar para el usuario, clientes para el comercio',
   txt(110, 360, 520, '<span class="stat">$0</span><div class="mu" style="font-size:28px;margin-top:14px">lo que paga el usuario</div>', { at: 0 }),
   txt(700, 360, 520, '<span class="stat" data-count="4">0</span><div class="mu" style="font-size:28px;margin-top:14px">requisitos funcionales implementados</div>', { at: 0, d: .2 }),
@@ -240,8 +238,7 @@ S(8, 'Cierre', 'Bienestar para el usuario, clientes para el comercio',
   txt(110, 700, 1700, 'Desconectarse deja de ser un castigo y <b class="amb">pasa a tener premio</b>.', { at: 1, c: 'big' }),
 );
 
-WHO = 'Todos';
 S(8, '', '',
-  txt(110, 380, 1700, '<span style="font:800 150px/1 var(--display);color:#0B3B2C">¿Preguntas?</span>', { at: 0 }),
+  txt(110, 380, 1700, '<span style="font:800 150px/1 var(--display);color:#0B3B2C">¡Gracias!</span>', { at: 0 }),
   txt(110, 600, 1700, '<span class="mu" style="font-size:36px">Take a Break · Desarrollo de Aplicaciones I · UADE</span>', { at: 0, d: .3 }),
 );

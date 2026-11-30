@@ -2,20 +2,20 @@
 
 **Clics.** Para pasar de diapositiva se aprieta `→` una vez. Dentro del texto, cada ▶ es otro `→`: apriétenlo justo antes de decir lo que sigue. Con `←` se retrocede un paso. `T` muestra un cronómetro y `F` pone pantalla completa.
 
-**Quién habla.** Arriba a la derecha de cada diapositiva dice quién habla. La consigna pide que participen todos con su voz (voz sintética = desaprobado). Cada integrante habla en un solo bloque seguido; Abril abre y también cierra:
+**Quién habla.** Arriba a la derecha de cada diapositiva dice quién habla. La consigna pide que participen todos con su voz (voz sintética = desaprobado). Cada integrante habla en un solo bloque seguido, así cada uno puede grabar su parte por separado:
 
 | Orden | Integrante | Qué cuenta | Diapositivas | Tiempo |
 |---|---|---|---|---|
 | 1 | Abril | Problema y funcionalidades | 1–8 | 2:15 |
 | 2 | Joaquín | Arquitectura, calidad y viabilidad comercial | 9–13 | 1:55 |
 | 3 | Valentín | Detección, pruebas, impacto social y privacidad | 14–18 | 2:00 |
-| 4 | Juan | Backend, riesgos y próximos pasos | 19–22 | 1:35 |
-| 5 | Abril | Cierre | 23 | 0:20 |
-| | Todos | Preguntas | 24 | |
+| 4 | Juan | Backend, riesgos, próximos pasos y cierre | 19–24 | 1:55 |
 
 **Tiempos.** Unas 1150 palabras: a 140 palabras por minuto son 8:15, y con clics, animaciones y pases queda en unos 9:30. Ensayen con `T` encendido: si alguien se pasa, que recorte su parte y no la del siguiente.
 
-**Pases.** Son solo cuatro cambios de voz. Cada uno termina nombrando a quien sigue, así el cambio se nota y no hay silencios.
+**Pases.** Son solo tres cambios de voz. Cada uno termina nombrando a quien sigue, así al unir los videos el cambio se nota.
+
+**Grabar por separado.** Cada uno abre el deck directo en su primera diapositiva: `index.html#1.0` (Abril), `#9.0` (Joaquín), `#14.0` (Valentín) y `#19.0` (Juan), y aprieta `F`. Graben pantalla y voz juntas, con `T` encendido para ver el tiempo. Dejen un segundo de silencio al empezar y al terminar, para que sea fácil cortar y unir. Lean el guion de su bloque tal cual, sobre todo la frase de pase del final.
 
 ---
 
@@ -23,7 +23,7 @@
 Buenas. Somos Abril, Joaquín, Valentín y Juan, y esto es Take a Break: una app que premia el tiempo lejos del celular con premios reales en comercios del barrio.
 
 ## 2 · Quién presenta qué · Abril
-Yo cuento el problema y qué hace la app; Joaquín, la arquitectura y el negocio; Valentín, la detección de pausas y el impacto; y Juan, el backend y los riesgos.
+Yo cuento el problema y qué hace la app; Joaquín, la arquitectura y el negocio; Valentín, la detección de pausas y el impacto; y Juan, el backend, los riesgos y el cierre.
 
 ## 3 · Querer usar menos el celular no alcanza · Abril
 Mucha gente quiere usar menos el celular.
@@ -124,18 +124,18 @@ Si dos personas canjean el último stock, o el mismo saldo, a la vez, la base bl
 
 ## 22 · Riesgos y próximos pasos · Juan
 Somos claros con lo que falta: los puntos se calculan en el teléfono, con un tope de 240 por día; lo resolvemos con Play Integrity. Los pagos están simulados, y solo la probamos en el emulador.
-▶ El camino: un piloto con uno o dos comercios, medir, fijar el precio con ellos y recién ahí escalar. Cierra Abril.
+▶ El camino: un piloto con uno o dos comercios, medir, fijar el precio con ellos y recién ahí escalar.
 
-## 23 · Cierre · Abril
+## 23 · Cierre · Juan
 Para cerrar: el usuario paga cero pesos, los cuatro requisitos funcionales están implementados y hay seis comercios listos para un piloto.
 ▶ Con Take a Break, desconectarse deja de ser un castigo y pasa a tener premio.
 
-## 24 · Preguntas · Todos
-Gracias. ¿Preguntas?
+## 24 · Gracias · Juan
+Gracias por escucharnos.
 
 ---
 
-## Si preguntan (responde quien tenga el tema)
+## Si hay preguntas después del video (responde quien tenga el tema)
 
 - **¿Por qué no cobrar al usuario?** (Joaquín) Porque el que más lo necesita es el que menos va a pagar por desconectarse. El negocio está en el comercio.
 - **¿Cuánto cuesta la suscripción?** (Joaquín) No está definido: se fija con los comercios del piloto.
