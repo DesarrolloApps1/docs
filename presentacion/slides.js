@@ -1,7 +1,7 @@
 // Contenido: Take a Break · presentación final de 10 minutos (arquitectura, funcionalidades, backend, viabilidad e impacto).
 // Helpers: slides.helpers.js. Canvas 1920x1080. data-at = paso en que aparece. WHO = quién habla.
 const BRAND = {};
-const CHAPTERS = ['Problema', 'Funcionalidades', 'Arquitectura', 'Detección', 'Backend', 'Negocio', 'Impacto', 'Cierre'];
+const CHAPTERS = ['Problema', 'Funcionalidades', 'Arquitectura', 'Negocio', 'Detección', 'Impacto', 'Backend', 'Cierre'];
 
 // ── Portada · Abril ─────────────────────────────────────────────────────
 WHO = 'Abril';
@@ -14,11 +14,12 @@ S(0, '', '',
 );
 
 S(0, 'Agenda', 'Quién presenta qué',
-  row(110, 320, 1700, 90, '360px 1fr 1fr', ['Integrante', 'Primera parte', 'Segunda parte'], { c: 'th', at: 0 }),
-  row(110, 420, 1700, 100, '360px 1fr 1fr', ['<b>Abril</b>', 'Problema y funcionalidades', 'Cierre'], { at: 0, d: .1 }),
-  row(110, 530, 1700, 100, '360px 1fr 1fr', ['<b>Joaquín</b>', 'Arquitectura de la app y calidad', 'Viabilidad comercial'], { at: 0, d: .2 }),
-  row(110, 640, 1700, 100, '360px 1fr 1fr', ['<b>Valentín</b>', 'Detección de pausas y pruebas', 'Impacto social y privacidad'], { at: 0, d: .3 }),
-  row(110, 750, 1700, 100, '360px 1fr 1fr', ['<b>Juan</b>', 'Backend: API, puntos y canjes', 'Riesgos y próximos pasos'], { at: 0, d: .4 }),
+  row(110, 320, 1700, 90, '360px 1fr', ['Integrante', 'Qué cuenta'], { c: 'th', at: 0 }),
+  row(110, 420, 1700, 100, '360px 1fr', ['<b>Abril</b>', 'Problema y funcionalidades'], { at: 0, d: .1 }),
+  row(110, 530, 1700, 100, '360px 1fr', ['<b>Joaquín</b>', 'Arquitectura, calidad y viabilidad comercial'], { at: 0, d: .2 }),
+  row(110, 640, 1700, 100, '360px 1fr', ['<b>Valentín</b>', 'Detección de pausas, pruebas, impacto social y privacidad'], { at: 0, d: .3 }),
+  row(110, 750, 1700, 100, '360px 1fr', ['<b>Juan</b>', 'Backend, riesgos y próximos pasos'], { at: 0, d: .4 }),
+  row(110, 860, 1700, 100, '360px 1fr', ['<b>Abril</b>', 'Cierre'], { at: 0, d: .5 }),
 );
 
 // ── 1. Problema y propuesta · Abril ─────────────────────────────────────
@@ -113,9 +114,32 @@ S(3, 'Calidad', 'Tests en cada pull request',
   box(110, 600, 1700, 180, 'Pantallas con Robolectric · GitHub Actions en cada PR<small>una rama por tarea y PR a dev; el CI falla si la cobertura de domain baja del 80 %</small>', { c: 'card', at: 2 }),
 );
 
-// ── 4. Detección de pausas y pruebas · Valentín ─────────────────────────
+// ── 4. Viabilidad comercial · Joaquín ───────────────────────────────────
+WHO = 'Joaquín';
+S(4, 'Viabilidad comercial', 'El usuario no paga, el comercio sí',
+  box(110, 360, 380, 170, 'Comercio local<small>paga una suscripción mensual</small>', { c: 'navy', at: 0 }),
+  box(770, 360, 380, 170, 'Plataforma<small>financia el pool de premios</small>', { c: 'teal', at: 0, d: .2 }),
+  box(1430, 360, 380, 170, 'Usuario<small>gana puntos y canjea gratis</small>', { c: 'amber', at: 0, d: .4 }),
+  wires(
+    wire('M490 445 H770', { at: 0, d: .2, flow: '1,1.4,green' }),
+    wire('M1150 445 H1430', { at: 0, d: .4, flow: '1,1.4,amber' }),
+  ),
+  row(110, 620, 1700, 100, '1fr 1fr', ['Comercio: visibilidad, clientes nuevos, lugar en el mapa', 'Plataforma: <b>ingreso = comercios × suscripción</b>'], { at: 1 }),
+  txt(110, 790, 1700, 'Inspiración: <b>Pasito</b> premia pasos con canjes. Nosotros premiamos <span class="amb">el descanso digital</span>.', { at: 2, c: 'center' }),
+);
+
+S(4, 'Viabilidad comercial', 'Costos bajos y un lugar que nadie ocupa',
+  box(110, 330, 540, 220, '<div style="font:800 34px var(--display);color:#136B4A">Backend chico</div><div style="font-weight:450;font-size:24px">Ktor y Postgres, desplegable en Render; viajan pocos datos</div>', { c: 'card', at: 0 }),
+  box(690, 330, 540, 220, '<div style="font:800 34px var(--display);color:#136B4A">Sin app del comercio</div><div style="font-weight:450;font-size:24px">Confirma con un PIN; sumar uno es una fila en el catálogo</div>', { c: 'card', at: 0, d: .15 }),
+  box(1270, 330, 540, 220, '<div style="font:800 34px var(--display);color:#136B4A">Mapa por uso</div><div style="font-weight:450;font-size:24px">Google Maps se cobra por uso: a validar en el piloto</div>', { c: 'card', at: 0, d: .3 }),
+  row(110, 620, 1700, 90, '520px 1fr', ['Digital Wellbeing, Forest', 'Miden o bloquean: <b class="rd">no premian</b>'], { at: 1 }),
+  row(110, 720, 1700, 90, '520px 1fr', ['Pasito', 'Premia con canjes, <b class="amb">pero por caminar</b>'], { at: 1, d: .15 }),
+  row(110, 820, 1700, 90, '520px 1fr', ['<b class="cy">Take a Break</b>', '<b class="gr">Premia desconectarse, sin esfuerzo, en el barrio</b>'], { at: 1, d: .3, c: 'hot' }),
+);
+
+// ── 5. Detección de pausas y pruebas · Valentín ─────────────────────────
 WHO = 'Valentín';
-S(4, 'Detección', 'Detección sin un proceso corriendo 24/7',
+S(5, 'Detección', 'Detección sin un proceso corriendo 24/7',
   box(110, 400, 300, 170, 'WorkManager<small>cada 15 min</small>', { c: 'navy', at: 0 }),
   box(435, 400, 300, 170, 'BreakSyncWorker<small>lee eventos desde el checkpoint</small>', { c: 'teal', at: 0, d: .15 }),
   box(760, 400, 300, 170, 'UsageStatsManager<small>registro de pantalla del SO</small>', { c: 'teal', at: 1 }),
@@ -130,7 +154,7 @@ S(4, 'Detección', 'Detección sin un proceso corriendo 24/7',
   txt(110, 660, 1700, 'Android guarda los eventos aunque la app esté cerrada: <span class="amb">no se pierde ninguna pausa</span>.', { at: 3, c: 'center' }),
 );
 
-S(4, 'Detección', 'Reglas que premian el descanso, no el insomnio',
+S(5, 'Detección', 'Reglas que premian el descanso, no el insomnio',
   box(110, 330, 380, 230, '<div style="font:800 56px var(--display);color:#136B4A">23 h – 9 h</div><div style="font-weight:450;font-size:24px">No suman minutos: nada de premiar el sueño</div>', { c: 'card', at: 0 }),
   box(530, 330, 380, 230, '<div style="font:800 56px var(--display);color:#136B4A">30 / 45</div><div style="font-weight:450;font-size:24px">Minutos mínimos, en semana y fin de semana</div>', { c: 'card', at: 1 }),
   box(950, 330, 380, 230, '<div style="font:800 56px var(--display);color:#136B4A">180 min</div><div style="font-weight:450;font-size:24px">Tope de minutos que suma una pausa</div>', { c: 'card', at: 1, d: .15 }),
@@ -139,7 +163,7 @@ S(4, 'Detección', 'Reglas que premian el descanso, no el insomnio',
   txt(110, 830, 1700, 'Son parámetros en <span class="amb">BreakRulesConfig</span>: se ajustan sin tocar la lógica.', { at: 3, c: 'center' }),
 );
 
-S(4, 'Pruebas', 'Cada regla, probada con la situación que la motiva',
+S(5, 'Pruebas', 'Cada regla, probada con la situación que la motiva',
   row(110, 320, 1700, 80, '820px 1fr 260px', ['Situación', 'Regla', 'Resultado'], { c: 'th', at: 0 }),
   row(110, 408, 1700, 78, '820px 1fr 260px', ['Deja el teléfono en la mesa para cenar una hora', '1 punto por minuto válido', '<b class="gr">+60</b>'], { at: 0, d: .1 }),
   row(110, 494, 1700, 78, '820px 1fr 260px', ['Lee de 22:30 a 23:45', 'Solo cuenta hasta las 23', '<b class="gr">+30</b>'], { at: 0, d: .2 }),
@@ -148,9 +172,27 @@ S(4, 'Pruebas', 'Cada regla, probada con la situación que la motiva',
   txt(110, 800, 1700, 'Recorrido en el emulador: <b class="gr">8 de 10 casos aprobados</b>, 2 cubiertos por tests y <b class="amb">5 problemas corregidos</b>.', { at: 2, c: 'center' }),
 );
 
-// ── 5. Backend · Juan ───────────────────────────────────────────────────
+// ── 6. Impacto social · Valentín ────────────────────────────────────────
+WHO = 'Valentín';
+S(6, 'Impacto social', 'Tres beneficiarios, un mismo gesto',
+  box(110, 330, 540, 250, '<div class="num">01</div><div>Usuario<small>más tiempo sin pantalla, con un premio concreto y gratis</small></div>', { c: 'card', at: 0 }),
+  box(690, 330, 540, 250, '<div class="num">02</div><div>Comercio local<small>clientes nuevos, sobre todo en locales chicos o recién abiertos</small></div>', { c: 'card', at: 0, d: .15 }),
+  box(1270, 330, 540, 250, '<div class="num">03</div><div>Barrio<small>el canje lleva a la gente a comprar en la zona</small></div>', { c: 'card', at: 0, d: .3 }),
+  txt(110, 650, 1700, 'Lo medimos con pausas válidas, rachas, canjes confirmados con PIN y comercios activos.', { at: 1, c: 'center' }),
+  txt(110, 760, 1700, '<span class="mu">Las metas se fijan en el piloto: hoy no hay datos reales, y no los inventamos.</span>', { at: 1, d: .2, c: 'center' }),
+);
+
+S(6, 'Impacto social', 'Privacidad por diseño',
+  box(110, 360, 400, 260, '<div style="font:800 36px var(--display);color:#136B4A">Solo timestamps</div><div style="font-weight:450;font-size:24px">Cuándo se apaga y prende la pantalla</div>', { c: 'card', at: 0 }),
+  box(540, 360, 400, 260, '<div style="font:800 36px var(--display);color:#136B4A">Ubicación puntual</div><div style="font-weight:450;font-size:24px">Aproximada y solo en primer plano</div>', { c: 'card', at: 0, d: .15 }),
+  box(970, 360, 400, 260, '<div style="font:800 36px var(--display);color:#136B4A">Nada a la nube</div><div style="font-weight:450;font-size:24px">Sin backup automático; al servidor no llegan horarios</div>', { c: 'card', at: 0, d: .3 }),
+  box(1400, 360, 410, 260, '<div style="font:800 36px var(--display);color:#136B4A">Token cifrado</div><div style="font-weight:450;font-size:24px">AES-GCM con clave del Keystore</div>', { c: 'card', at: 0, d: .45 }),
+  txt(110, 720, 1700, 'Menos datos sensibles: <b class="amb">más confianza para el usuario.</b>', { at: 1, c: 'big' }),
+);
+
+// ── 7. Backend · Juan ───────────────────────────────────────────────────
 WHO = 'Juan';
-S(5, 'Backend', 'Ktor y Postgres: solo puntos y canjes',
+S(7, 'Backend', 'Ktor y Postgres: solo puntos y canjes',
   row(110, 320, 1700, 76, '640px 1fr', ['POST /auth/google · /auth/email', 'Identidad verificada → JWT. Contraseñas con bcrypt'], { at: 0 }),
   row(110, 406, 1700, 76, '640px 1fr', ['GET /rewards?since=', 'Catálogo: solo lo que cambió desde la última sync'], { at: 1 }),
   row(110, 492, 1700, 76, '640px 1fr', ['POST /points/daily', 'Total de puntos por día (0 a 240) → saldo'], { at: 1, d: .15 }),
@@ -159,7 +201,7 @@ S(5, 'Backend', 'Ktor y Postgres: solo puntos y canjes',
   txt(110, 800, 1700, 'Las pausas y sus horarios <b class="amb">nunca llegan al servidor</b>: solo el total de puntos de cada día.', { at: 3, c: 'center' }),
 );
 
-S(5, 'Backend', 'Un canje nunca se cobra dos veces',
+S(7, 'Backend', 'Un canje nunca se cobra dos veces',
   term(110, 320, 960, 480, 'app · canje', [
     ['<span class="mu">$ canjear “Café chico” (60 pts)</span>', 0, 0],
     ['<span class="gr">201 Created</span>  código K7QM2X, vence en 10 min', 0, .2],
@@ -173,52 +215,11 @@ S(5, 'Backend', 'Un canje nunca se cobra dos veces',
   txt(1150, 540, 660, 'El código lo genera el servidor, que valida stock y saldo. Sin red, no se descuenta nada.', { at: 2 }),
 );
 
-S(5, 'Backend', 'Concurrencia y seguridad',
+S(7, 'Backend', 'Concurrencia y seguridad',
   box(110, 330, 830, 220, 'Dos canjes del último stock<small>el premio se bloquea con SELECT … FOR UPDATE: uno da 201 y el otro 409</small>', { c: 'card', at: 0 }),
   box(980, 330, 830, 220, 'Dos canjes con el mismo saldo<small>el débito va en la misma transacción: uno da 201 y el otro 422</small>', { c: 'card', at: 0, d: .15 }),
   box(110, 590, 830, 220, 'PIN del comercio<small>5 intentos; un canje rechazado sigue contando para el stock</small>', { c: 'card', at: 1 }),
   box(980, 590, 830, 220, 'Contraseñas y tokens<small>bcrypt, nunca en texto plano (hay un test que lo verifica); JWT firmado</small>', { c: 'card', at: 1, d: .15 }),
-);
-
-// ── 6. Viabilidad comercial · Joaquín ───────────────────────────────────
-WHO = 'Joaquín';
-S(6, 'Viabilidad comercial', 'El usuario no paga, el comercio sí',
-  box(110, 360, 380, 170, 'Comercio local<small>paga una suscripción mensual</small>', { c: 'navy', at: 0 }),
-  box(770, 360, 380, 170, 'Plataforma<small>financia el pool de premios</small>', { c: 'teal', at: 0, d: .2 }),
-  box(1430, 360, 380, 170, 'Usuario<small>gana puntos y canjea gratis</small>', { c: 'amber', at: 0, d: .4 }),
-  wires(
-    wire('M490 445 H770', { at: 0, d: .2, flow: '1,1.4,green' }),
-    wire('M1150 445 H1430', { at: 0, d: .4, flow: '1,1.4,amber' }),
-  ),
-  row(110, 620, 1700, 100, '1fr 1fr', ['Comercio: visibilidad, clientes nuevos, lugar en el mapa', 'Plataforma: <b>ingreso = comercios × suscripción</b>'], { at: 1 }),
-  txt(110, 790, 1700, 'Inspiración: <b>Pasito</b> premia pasos con canjes. Nosotros premiamos <span class="amb">el descanso digital</span>.', { at: 2, c: 'center' }),
-);
-
-S(6, 'Viabilidad comercial', 'Costos bajos y un lugar que nadie ocupa',
-  box(110, 330, 540, 220, '<div style="font:800 34px var(--display);color:#136B4A">Backend chico</div><div style="font-weight:450;font-size:24px">Ktor y Postgres, desplegable en Render; viajan pocos datos</div>', { c: 'card', at: 0 }),
-  box(690, 330, 540, 220, '<div style="font:800 34px var(--display);color:#136B4A">Sin app del comercio</div><div style="font-weight:450;font-size:24px">Confirma con un PIN; sumar uno es una fila en el catálogo</div>', { c: 'card', at: 0, d: .15 }),
-  box(1270, 330, 540, 220, '<div style="font:800 34px var(--display);color:#136B4A">Mapa por uso</div><div style="font-weight:450;font-size:24px">Google Maps se cobra por uso: a validar en el piloto</div>', { c: 'card', at: 0, d: .3 }),
-  row(110, 620, 1700, 90, '520px 1fr', ['Digital Wellbeing, Forest', 'Miden o bloquean: <b class="rd">no premian</b>'], { at: 1 }),
-  row(110, 720, 1700, 90, '520px 1fr', ['Pasito', 'Premia con canjes, <b class="amb">pero por caminar</b>'], { at: 1, d: .15 }),
-  row(110, 820, 1700, 90, '520px 1fr', ['<b class="cy">Take a Break</b>', '<b class="gr">Premia desconectarse, sin esfuerzo, en el barrio</b>'], { at: 1, d: .3, c: 'hot' }),
-);
-
-// ── 7. Impacto social · Valentín ────────────────────────────────────────
-WHO = 'Valentín';
-S(7, 'Impacto social', 'Tres beneficiarios, un mismo gesto',
-  box(110, 330, 540, 250, '<div class="num">01</div><div>Usuario<small>más tiempo sin pantalla, con un premio concreto y gratis</small></div>', { c: 'card', at: 0 }),
-  box(690, 330, 540, 250, '<div class="num">02</div><div>Comercio local<small>clientes nuevos, sobre todo en locales chicos o recién abiertos</small></div>', { c: 'card', at: 0, d: .15 }),
-  box(1270, 330, 540, 250, '<div class="num">03</div><div>Barrio<small>el canje lleva a la gente a comprar en la zona</small></div>', { c: 'card', at: 0, d: .3 }),
-  txt(110, 650, 1700, 'Lo medimos con pausas válidas, rachas, canjes confirmados con PIN y comercios activos.', { at: 1, c: 'center' }),
-  txt(110, 760, 1700, '<span class="mu">Las metas se fijan en el piloto: hoy no hay datos reales, y no los inventamos.</span>', { at: 1, d: .2, c: 'center' }),
-);
-
-S(7, 'Impacto social', 'Privacidad por diseño',
-  box(110, 360, 400, 260, '<div style="font:800 36px var(--display);color:#136B4A">Solo timestamps</div><div style="font-weight:450;font-size:24px">Cuándo se apaga y prende la pantalla</div>', { c: 'card', at: 0 }),
-  box(540, 360, 400, 260, '<div style="font:800 36px var(--display);color:#136B4A">Ubicación puntual</div><div style="font-weight:450;font-size:24px">Aproximada y solo en primer plano</div>', { c: 'card', at: 0, d: .15 }),
-  box(970, 360, 400, 260, '<div style="font:800 36px var(--display);color:#136B4A">Nada a la nube</div><div style="font-weight:450;font-size:24px">Sin backup automático; al servidor no llegan horarios</div>', { c: 'card', at: 0, d: .3 }),
-  box(1400, 360, 410, 260, '<div style="font:800 36px var(--display);color:#136B4A">Token cifrado</div><div style="font-weight:450;font-size:24px">AES-GCM con clave del Keystore</div>', { c: 'card', at: 0, d: .45 }),
-  txt(110, 720, 1700, 'Menos datos sensibles: <b class="amb">más confianza para el usuario.</b>', { at: 1, c: 'big' }),
 );
 
 // ── 8. Cierre · Juan y Abril ────────────────────────────────────────────
