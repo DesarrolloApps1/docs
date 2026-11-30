@@ -132,7 +132,7 @@ path.a{translate:none}
 
 /* capturas del teléfono */
 .shot.phone{border:none;border-radius:0;overflow:visible;background:transparent;box-shadow:none}
-.shot.phone img{border:6px solid var(--forest);border-radius:34px;box-shadow:0 30px 60px #0B3B2C33}
+.shot.phone img,.shot.phone video{display:block;width:100%;border:6px solid var(--forest);border-radius:34px;box-shadow:0 30px 60px #0B3B2C33}
 .shot.phone .cap{margin-top:16px;text-align:center;font:600 22px var(--mono);color:var(--green)}
 ul.pts{list-style:none;padding:0;margin:0}
 ul.pts li{position:relative;padding-left:40px;margin-bottom:22px;font-size:30px;line-height:1.35}

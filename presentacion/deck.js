@@ -50,6 +50,17 @@
       if (on && !was) e.querySelectorAll('[data-count]').forEach(count);
       if (on && !was && e.dataset.count !== undefined) count(e);
     });
+    // videos: arrancan desde el principio cuando aparece su caja; data-rate = velocidad
+    slide.el.querySelectorAll('video').forEach((v) => {
+      const box = v.closest('[data-at]');
+      const on = n >= 0 && (!box || box.classList.contains('on'));
+      if (on && !v.dataset.playing) {
+        if (v.currentTime > 0) v.load();
+        v.defaultPlaybackRate = v.playbackRate = +(v.dataset.rate || 1);
+        v.play().catch(() => {});
+        v.dataset.playing = '1';
+      } else if (!on) stopVideo(v);
+    });
     slide.el.querySelectorAll('[data-cls]').forEach((e) => {
       const want = new Map();
       e.dataset.cls.split(' ').filter(Boolean).forEach((rule) => {
@@ -81,6 +92,11 @@
     requestAnimationFrame(tick);
   }
 
+  function stopVideo(v) {
+    v.pause();
+    delete v.dataset.playing;
+  }
+
   function reset(slide) {
     slide.el.querySelectorAll('[data-at]').forEach((e) => e.classList.remove('on'));
     apply(slide, -1, true);
@@ -92,7 +108,10 @@
     n = Math.max(0, Math.min(slide.steps, n));
     if (i !== cur) {
       const prev = slides[cur];
-      if (prev) prev.el.classList.remove('active');
+      if (prev) {
+        prev.el.classList.remove('active');
+        prev.el.querySelectorAll('video').forEach(stopVideo);
+      }
       const forward = i > cur;
       const newChapter = prev && forward && slide.ch && slide.ch !== prev.ch;
       cur = i; step = n;

@@ -25,6 +25,11 @@ const row = (x, y, w, h, cols, cells, o = {}) => pos('row', x, y, w, h,
 const phone = (x, y, w, src, cap, o = {}) => pos('shot phone', x, y, w, 0,
   `<img src="${src}" alt="">${cap ? `<div class="cap">${cap}</div>` : ''}`, o);
 
+// video de la app en el marco del teléfono (720x1600, sin audio). rate: velocidad de reproducción.
+// Arranca cuando aparece su caja y se pausa al cambiar de diapositiva (ver deck.js)
+const clip = (x, y, w, src, rate = 1, o = {}) => pos('shot phone', x, y, w, 0,
+  `<video src="${src}" data-rate="${rate}" muted playsinline preload="auto"></video>`, o);
+
 const SLIDES = [];
 // WHO: quién habla en las diapositivas que siguen (se ve arriba a la derecha)
 let WHO = '';
