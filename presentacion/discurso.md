@@ -1,174 +1,145 @@
-# Discurso · Take a Break: viabilidad comercial e impacto social
+# Discurso · Take a Break: presentación final (10 minutos)
 
-**Clics.** Para pasar de diapositiva se aprieta `→` una vez. Dentro del texto, cada ▶ es otro `→`: apriétenlo justo antes de decir lo que sigue. Con `←` se retrocede un paso.
+**Clics.** Para pasar de diapositiva se aprieta `→` una vez. Dentro del texto, cada ▶ es otro `→`: apriétenlo justo antes de decir lo que sigue. Con `←` se retrocede un paso. `T` muestra un cronómetro y `F` pone pantalla completa.
 
-**Tiempos.** Estimados a 140 palabras por minuto, sin ensayo: unos 12 min en total.
+**Quién habla.** Arriba a la derecha de cada diapositiva dice quién habla. La consigna pide que participen todos con su voz (voz sintética = desaprobado), así que cada integrante tiene dos partes:
 
-**Orden de la presentación.** Problema → propuesta → viabilidad comercial → impacto social → riesgos → arquitectura (guía, si el tiempo alcanza) → cierre.
+| Integrante | Primera parte | Segunda parte | Tiempo |
+|---|---|---|---|
+| Abril | Problema y funcionalidades (1–8) | Cierre (23) | 2:35 |
+| Joaquín | Arquitectura y calidad (9–11) | Viabilidad comercial (18–19) | 1:55 |
+| Valentín | Detección y pruebas (12–14) | Impacto social y privacidad (20–21) | 2:00 |
+| Juan | Backend (15–17) | Riesgos y próximos pasos (22) | 1:35 |
 
----
+**Tiempos.** Unas 1150 palabras: a 140 palabras por minuto son 8:15, y con clics, animaciones y pases queda en unos 9:30. Ensayen con `T` encendido: si alguien se pasa, que recorte su parte y no la del siguiente.
 
-## Diapositiva 1 · Portada
-Buenas. Somos el equipo de Take a Break. Hoy vamos a mostrar por qué esta app puede sostenerse como negocio y qué impacto social tiene, y después cómo está construida.
-
-## Diapositiva 2 · Querer usar menos el celular no alcanza
-La mayoría de las personas quiere usar menos el celular.
-▶ El problema es que lo intentan y lo dejan. Las apps de screen time o de bloqueo se abandonan a los pocos días.
-▶ Exigen esfuerzo y no dan nada a cambio: se sienten como un castigo.
-▶ Lo que falta es un incentivo positivo y tangible.
-
-## Diapositiva 3 · Las soluciones actuales miden o bloquean
-Las herramientas que existen se dividen en dos grupos: las que muestran estadísticas y las que bloquean.
-▶ Digital Wellbeing informa, pero no premia.
-▶ Forest y One Sec bloquean o piden iniciar una sesión, y eso se vive como castigo.
-▶ Take a Break hace lo que ninguna hace: detecta la pausa sola y la premia. Hoy es un prototipo, con comercios de ejemplo.
-▶ Nadie premia el descanso. Eso es lo que cambiamos.
-
-## Diapositiva 4 · El usuario no presiona nada
-El usuario no tiene que acordarse de nada. El teléfono queda bloqueado, por ejemplo en la cena, y la app detecta la pausa usando los eventos de pantalla que ya registra el sistema.
-▶ La pausa se valida con reglas de horario y de duración.
-▶ Cada minuto válido vale un punto.
-▶ Los puntos se canjean en un comercio.
-▶ Sin botón de empezar: solo se ve el resultado.
-
-## Diapositiva 5 · Una pausa termina en un café
-Veamos un caso concreto. Martina deja el teléfono sobre la mesa durante la cena, sin tocarlo.
-▶ Esa noche, la app registra la pausa.
-▶ Un rato después llega la notificación: la pausa quedó validada y suma puntos.
-▶ Al día siguiente pasa por el café y canjea su premio.
-▶ El usuario gana algo tangible, y el local gana una cliente nueva.
-
-## Diapositiva 6 · El usuario no paga, el comercio sí
-Acá empieza la parte comercial. El modelo se inspira en Pasito, una app que premia pasos con canjes en comercios.
-▶ El comercio local paga una suscripción mensual para publicar sus premios.
-▶ La plataforma usa esa suscripción para financiar el pool de premios.
-▶ El usuario gana puntos y canjea sin pagar nada.
-
-## Diapositiva 7 · ¿Quién paga y qué recibe cada uno?
-▶ El comercio paga y recibe visibilidad, clientes nuevos y aparecer en el mapa.
-▶ El usuario no paga nada y recibe puntos y premios reales.
-▶ La plataforma cubre sus costos con las suscripciones y tiene un ingreso recurrente por cada comercio adherido.
-
-## Diapositiva 8 · Ingreso = comercios × suscripción
-El cálculo es simple: cada comercio adherido paga su suscripción mensual.
-▶ Multiplicamos la cantidad de comercios por el precio de la suscripción.
-▶ Ese resultado es el ingreso mensual. En el prototipo no hay pagos reales: se simulan con datos semilla.
-▶ Hoy el backend tiene seis comercios de ejemplo.
-▶ Cada usuario puede acumular hasta 240 puntos por día.
-▶ Y cada punto equivale a un minuto válido de pausa.
-
-> **Dato a completar antes de presentar:** precio de la suscripción mensual. Está marcado como “a definir” en la diapositiva.
-
-## Diapositiva 9 · Costos bajos, y la detección no pesa en el servidor
-▶ El backend es Ktor con Postgres, desplegable en Docker o en Render.
-▶ El servidor no recibe pausas, solo puntos por día. Eso reduce datos y costo.
-▶ El mapa usa Google Maps SDK, que se cobra por uso. Lo validamos antes de un piloto.
-▶ La detección corre con WorkManager cada 15 minutos, sin procesos 24/7. Por eso casi no gasta batería.
-
-## Diapositiva 10 · Nadie premia el descanso digital
-▶ Digital Wellbeing, Forest y One Sec no entregan premios reales.
-▶ Pasito premia con canjes, pero por caminar.
-▶ Take a Break premia por desconectarse, con canjes en comercios locales.
-▶ La diferencia no es la idea: es detectar sola la pausa y conectarla con un premio local.
-
-## Diapositiva 11 · Tres beneficiarios, un mismo gesto
-▶ El usuario gana menos pantalla y un premio concreto.
-▶ El comercio local gana clientes nuevos. Sobre todo le sirve a los locales chicos o recién abiertos.
-▶ El barrio gana, porque el canje lleva a la gente a comprar en la zona.
-
-## Diapositiva 12 · Reglas que premian el descanso, no el insomnio
-Antes de hablar de impacto, hay que hablar de abuso. De 23 h a 9 h no se suman minutos. Nadie gana puntos por dormir.
-▶ Un mínimo de 30 minutos en semana y de 45 en fin de semana.
-▶ Cada pausa suma hasta 180 minutos válidos.
-▶ Y el tope diario es de 240 puntos.
-▶ Estas reglas están en el código, en BreakRulesConfig.
-
-## Diapositiva 13 · Indicadores para medir el impacto
-Si el piloto arranca, medimos cinco cosas.
-▶ Pausas válidas por usuario, desde el historial de la app.
-▶ Racha de días activos.
-▶ Canjes confirmados con el PIN del comercio, desde el backend.
-▶ Comercios con premios activos.
-▶ Las metas se definen con el piloto. Hoy no tenemos datos reales de usuarios, y no vamos a inventarlos.
-
-## Diapositiva 14 · Privacidad por diseño
-▶ La app guarda solo timestamps de pantalla.
-▶ La ubicación se pide únicamente en primer plano, cuando el usuario abre el mapa.
-▶ Y el servidor nunca recibe horarios de pausa. Menos datos sensibles, más confianza.
-
-## Diapositiva 15 · Lo que todavía no está resuelto
-Somos claros con los riesgos.
-▶ Los puntos se calculan en el teléfono. El servidor confía, con el tope de 240 por día. Verificar las pausas del lado del servidor es trabajo futuro.
-▶ Los pagos y las suscripciones están simulados. El cobro real va en el piloto.
-▶ Los comercios no tienen panel propio: hoy el equipo carga los premios.
-▶ La adopción de usuarios no está medida. Eso se mide en un piloto de un barrio.
-
-## Diapositiva 16 · Camino al mercado, en cuatro pasos
-▶ Primero, un piloto con uno o dos comercios de un barrio.
-▶ Después, medir canjes y pausas válidas por semana.
-▶ Luego, definir el precio de la suscripción con los comercios.
-▶ Y por último, escalar con un panel para comercios y la verificación en el servidor.
-
-## Diapositiva 17 · Capas que apuntan hacia el dominio
-Ahora la arquitectura, en tres minutos. Está en capas, con MVVM y Clean Architecture. La primera es la UI en Compose.
-▶ Compose habla con un ViewModel, que expone un StateFlow.
-▶ El ViewModel usa casos de uso, que son Kotlin puro y viven en el dominio.
-▶ Los casos de uso dependen de interfaces de repositorio, y esas interfaces las implementan los repositorios.
-▶ Los repositorios usan Room y Retrofit.
-▶ Room es la única fuente de verdad: la red actualiza Room, y la UI se entera por Flow.
-
-## Diapositiva 18 · Detección sin un proceso corriendo 24/7
-▶ WorkManager despierta cada 15 minutos.
-▶ BreakSyncWorker lee los eventos nuevos desde el último checkpoint.
-▶ UsageStatsManager entrega el registro de pantalla que ya mantiene el sistema.
-▶ SyncBreaks valida las reglas y calcula los puntos.
-▶ Room guarda el resultado, y si sumó puntos, la app avisa con una notificación.
-
-## Diapositiva 19 · Backend: solo puntos y canjes
-▶ La app se conecta con Retrofit y un AuthInterceptor.
-▶ El acceso es con Google o con email, y devuelve un JWT.
-▶ GET /rewards trae el catálogo, solo con los cambios desde la última sincronización.
-▶ POST /points/daily recibe el total de puntos por día.
-▶ POST /redemptions crea el canje con un UUID, así los reintentos no duplican.
-▶ Y el comercio confirma la entrega con su PIN.
-
-## Diapositiva 20 · Canje offline-first
-Esto muestra el canje con conexión, sin conexión y al volver la red. Con conexión, el canje se hace al instante.
-▶ Con conexión, el servidor responde 201 y genera el código.
-▶ Sin conexión, el canje no llega al servidor, y no se descuentan puntos.
-▶ El canje queda pendiente y guardado en Room, hasta que vuelva la red.
-▶ Al volver la conexión, la app reenvía el canje. El servidor genera el código y valida stock y saldo.
-▶ Con el mismo UUID, así un reintento no duplica el canje.
-▶ Si ya existía, el servidor responde 200 y no lo duplica. Por eso un canje nunca se cobra dos veces.
-
-> La diapositiva tiene 6 clics: uno por cada línea de la terminal y cada texto que aparece con ella.
-
-## Diapositiva 21 · Stack y decisiones
-▶ Kotlin con Compose, por la UI declarativa para carga, vacío, error y offline.
-▶ Room, para la persistencia local y el offline-first.
-▶ WorkManager, para tareas periódicas sin proceso permanente.
-▶ Ktor con Exposed y Postgres, para la API y el libro de puntos.
-▶ Google o email con JWT, y sesión cifrada en el teléfono.
-
-## Diapositiva 22 · Bienestar para el usuario, clientes para el comercio
-Para cerrar, tres números. El usuario paga cero pesos.
-▶ El tope diario de 240 puntos evita el abuso.
-▶ Y seis comercios de ejemplo están listos para un piloto.
-▶ Desconectarse deja de ser un castigo y pasa a tener premio.
-
-## Diapositiva 23 · Preguntas
-Gracias por su atención.
-▶ Quedamos disponibles para preguntas.
+**Pases.** Cada uno termina nombrando a quien sigue. Así el cambio de voz se nota y no hay silencios.
 
 ---
 
-## Si preguntan
+## 1 · Portada · Abril
+Buenas. Somos Abril, Joaquín, Valentín y Juan, y esto es Take a Break: una app que premia el tiempo lejos del celular con premios reales en comercios del barrio.
 
-- **¿Quién paga el sistema?** El comercio, con una suscripción mensual. El usuario nunca paga. Esa suscripción financia los premios.
-- **¿Por qué no cobrar al usuario?** Porque el usuario que más lo necesita es el que menos está dispuesto a pagar por desconectarse. El negocio está en el comercio.
-- **¿Cuánto cuesta la suscripción?** Todavía no está definido. Se fija con los comercios en el piloto.
-- **¿El usuario puede hacer trampa dejando el celular quieto?** Sí, hoy el servidor confía en los puntos del teléfono, con tope de 240 por día. Verificar las pausas del lado del servidor es trabajo futuro, y lo dejamos documentado como limitación.
-- **¿Por qué no usar el acelerómetro?** Evaluamos que no aporta una señal que los eventos de pantalla no den, y gasta batería.
-- **¿Por qué no geofencing ni ubicación en segundo plano?** Es un permiso sensible y el caso central no lo necesita. El mapa usa ubicación solo en primer plano.
-- **¿Qué pasa si el comercio no cumple el canje?** El canje tiene un PIN que confirma la entrega. Si el canje está vencido o rechazado, el servidor lo marca así.
-- **¿Qué tan probado está el concepto?** Pasito demostró que premiar una conducta saludable con canjes en comercios funciona. Nuestra hipótesis es que premiar la desconexión tiene la misma lógica, y eso se valida en el piloto.
+## 2 · Quién presenta qué · Abril
+Yo cuento el problema y qué hace la app; Joaquín, la arquitectura y el negocio; Valentín, la detección de pausas y el impacto; y Juan, el backend y los riesgos.
+
+## 3 · Querer usar menos el celular no alcanza · Abril
+Mucha gente quiere usar menos el celular.
+▶ Lo intenta y lo deja: las apps de screen time o de bloqueo se abandonan a los pocos días.
+▶ Porque te muestran estadísticas o te bloquean, pero no te dan nada a cambio.
+▶ Falta un incentivo positivo y tangible.
+
+## 4 · El usuario no presiona nada · Abril
+Nuestra propuesta: el usuario deja el teléfono bloqueado y la app detecta la pausa sola.
+▶ La valida con reglas de horario y duración.
+▶ Cada minuto válido es un punto.
+▶ Y los puntos se canjean en un comercio. No hay botón de empezar.
+
+## 5 · Primer uso · Abril
+La primera vez, la app explica la idea en tres pasos y se entra con Google o con email.
+▶ Pide un solo permiso obligatorio, el acceso a datos de uso, que es lo que permite detectar las pausas. Los avisos y la batería son recomendados, y sin ellos la app sigue funcionando.
+
+## 6 · Inicio y Explorar · Abril
+Inicio muestra el saldo, la racha, las horas de la semana y los premios que ya te alcanzan.
+▶ En Explorar están los premios cercanos, ordenados por distancia.
+▶ Hay buscador y filtros por lo que me alcanza o por tipo de comercio, y todo funciona sin conexión.
+
+## 7 · Del premio al mostrador · Abril
+El detalle del premio dice cuánto te queda o cuánto te falta.
+▶ Al canjear aparece un código con QR, con el brillo al máximo y la hora con segundos, para que no sirva una captura. El cajero confirma con el PIN del local, sin instalar nada.
+▶ Y en Mis canjes quedan ordenados por estado.
+
+## 8 · Actividad y avisos · Abril
+En Actividad está el historial por semana o por mes, y cada pausa muestra cuánto sumó y por qué.
+▶ Cuando una pausa suma, llega un aviso que abre directo la pantalla que corresponde.
+▶ Y todo está pensado para usarse con una mano. De cómo está construida les cuenta Joaquín.
+
+## 9 · Capas · Joaquín
+Gracias. La app usa MVVM con Clean Architecture: la interfaz en Compose habla con un ViewModel.
+▶ El ViewModel usa casos de uso, Kotlin puro, que dependen de interfaces de repositorio.
+▶ Las implementaciones usan Room para la base local y Retrofit para la red.
+▶ La regla clave: Room es la única fuente de verdad. La red actualiza Room y la pantalla se entera sola.
+
+## 10 · Tres sincronizaciones · Joaquín
+Hay tres tareas en segundo plano. La detección corre cada 15 minutos; Valentín la cuenta enseguida.
+▶ Los puntos se mandan al servidor como un total por día, y el servidor confirma el saldo.
+▶ El catálogo se actualiza cada 6 horas, solo con lo que cambió.
+▶ Sin red, esperan. Lo único que exige conexión es el canje.
+
+## 11 · Tests · Joaquín
+Tenemos 229 tests unitarios, con el dominio al 100 % de cobertura.
+▶ 17 tests instrumentados en el emulador y 79 en el backend.
+▶ Y GitHub Actions corre todo en cada pull request: si la cobertura baja del 80 %, el PR no pasa. Valentín sigue con la detección.
+
+## 12 · Detección · Valentín
+Gracias. La detección no corre todo el tiempo: WorkManager la despierta cada 15 minutos.
+▶ Lee los eventos de pantalla que Android ya registra, desde el último punto que procesó.
+▶ Valida las pausas, calcula los puntos, los guarda y avisa.
+▶ Como Android guarda esos eventos aunque la app esté cerrada, no se pierde ninguna pausa.
+
+## 13 · Reglas · Valentín
+Las reglas evitan premiar cualquier cosa. De 23 a 9 no suma: no premiamos dormir.
+▶ Hay un mínimo de 30 o 45 minutos, un tope de 180 por pausa y de 240 puntos por día.
+▶ Si había música o una llamada activa, no suma, porque no fue un descanso. Tampoco si se cambió la hora.
+▶ Son parámetros, así que se ajustan sin tocar la lógica.
+
+## 14 · Pruebas · Valentín
+Cada regla la probamos con una situación real: cenar una hora suma 60; leer hasta las 23:45 suma solo 30; poner música, cero.
+▶ Son 16 escenarios que corren en el CI.
+▶ Y recorrimos la app entera en el emulador: 8 de 10 casos aprobados, los otros 2 cubiertos por tests, y 5 problemas encontrados y corregidos. Juan sigue con el servidor.
+
+## 15 · Backend · Juan
+Gracias. El backend es una API en Ktor con Postgres. El acceso devuelve un JWT, y las contraseñas se guardan con bcrypt.
+▶ La app baja el catálogo, solo con lo que cambió, y sube el total de puntos de cada día.
+▶ Los canjes se crean con un UUID del teléfono y el comercio confirma con su PIN.
+▶ Lo importante: las pausas y sus horarios nunca llegan al servidor.
+
+## 16 · Un canje nunca se cobra dos veces · Juan
+El usuario canjea un café: el servidor genera el código, que vence en 10 minutos.
+▶ Si se corta la red y la app reintenta con el mismo UUID, el servidor devuelve el mismo canje sin descontar otra vez.
+▶ Y si nadie lo usa, vence y los puntos vuelven. Sin red, no se descuenta nada.
+
+## 17 · Concurrencia y seguridad · Juan
+Si dos personas canjean el último stock, o el mismo saldo, a la vez, la base bloquea el registro: uno pasa y el otro recibe un error.
+▶ El PIN tiene 5 intentos, y hay un test que verifica que las contraseñas nunca quedan en texto plano. Joaquín cuenta si esto puede ser un negocio.
+
+## 18 · Modelo de negocio · Joaquín
+El usuario no paga: el comercio paga una suscripción mensual, y con eso se financian los premios.
+▶ El comercio gana visibilidad y clientes nuevos; el ingreso es comercios por suscripción.
+▶ Es el modelo de Pasito, que premia pasos. Nosotros premiamos el descanso digital.
+
+## 19 · Costos y competencia · Joaquín
+Los costos son bajos: el backend es chico, el comercio no necesita una app y sumar uno es una fila en el catálogo. El mapa se cobra por uso; eso lo validamos en el piloto.
+▶ Y el lugar está libre: las demás apps miden o bloquean, Pasito premia caminar, y nadie premia desconectarse. Valentín sigue con el impacto.
+
+## 20 · Impacto social · Valentín
+Ganan tres: el usuario, que pasa menos tiempo en la pantalla y gana algo gratis; el comercio chico, que consigue clientes; y el barrio, porque la gente compra en la zona.
+▶ Lo medimos con pausas válidas, rachas, canjes confirmados y comercios activos. Las metas las fijamos en el piloto: hoy no tenemos datos reales y no los vamos a inventar.
+
+## 21 · Privacidad · Valentín
+Guardamos solo cuándo se prende y se apaga la pantalla, la ubicación es aproximada y solo con la app abierta, nada se sube a la nube y el token está cifrado.
+▶ Menos datos sensibles, más confianza. Juan cierra con los riesgos.
+
+## 22 · Riesgos y próximos pasos · Juan
+Somos claros con lo que falta: los puntos se calculan en el teléfono, con un tope de 240 por día; lo resolvemos con Play Integrity. Los pagos están simulados, y solo la probamos en el emulador.
+▶ El camino: un piloto con uno o dos comercios, medir, fijar el precio con ellos y recién ahí escalar.
+
+## 23 · Cierre · Abril
+Para cerrar: el usuario paga cero pesos, los cuatro requisitos funcionales están implementados y hay seis comercios listos para un piloto.
+▶ Con Take a Break, desconectarse deja de ser un castigo y pasa a tener premio.
+
+## 24 · Preguntas · Todos
+Gracias. ¿Preguntas?
+
+---
+
+## Si preguntan (responde quien tenga el tema)
+
+- **¿Por qué no cobrar al usuario?** (Joaquín) Porque el que más lo necesita es el que menos va a pagar por desconectarse. El negocio está en el comercio.
+- **¿Cuánto cuesta la suscripción?** (Joaquín) No está definido: se fija con los comercios del piloto.
+- **¿Se puede hacer trampa?** (Juan) Una app modificada puede informar hasta 240 puntos por día. Play Integrity y verificar en el servidor es trabajo futuro, y está documentado como limitación.
+- **¿Por qué no el acelerómetro?** (Valentín) No da información que los eventos de pantalla no den, y gasta batería.
+- **¿Qué pasa si el comercio no entrega el premio?** (Juan) El canje queda activo hasta que se confirma con el PIN; si vence, los puntos vuelven.
+- **¿Por qué inyección manual y no Hilt?** (Joaquín) Con un solo AppContainer alcanza para el tamaño de la app y evita generación de código.
+- **¿Cómo lo probaron sin un Android?** (Valentín) En el emulador de Android Studio, con un plan de 10 casos, y con tests de escenarios que simulan los eventos de Android.
+- **¿Es accesible?** (Abril) Botones de 56 dp y acciones abajo, al alcance del pulgar. La revisión con TalkBack en un teléfono real queda pendiente.
