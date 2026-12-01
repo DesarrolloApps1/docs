@@ -55,9 +55,11 @@ S(2, 'Funcionalidades', 'Primer uso',
 
 S(2, 'Funcionalidades', 'Inicio y Explorar',
   clip(150, 270, 320, 'video/app-explorar.mp4', 1.25, { at: 0 }),
-  txt(620, 340, 1190, '<ul class="pts"><li>Inicio: saldo, racha y horas de la semana<small>y los premios que ya te alcanzan</small></li></ul>', { at: 0, d: .3 }),
-  txt(620, 520, 1190, '<ul class="pts"><li>Explorar: premios cerca, ordenados por distancia<small>la ubicación se pide solo en esta pantalla</small></li></ul>', { at: 1 }),
-  txt(620, 700, 1190, '<ul class="pts"><li>Filtro “Te alcanza”, tipos de comercio y buscador<small>todo funciona sin conexión: el catálogo vive en el teléfono</small></li></ul>', { at: 2 }),
+  txt(620, 340, 850, '<ul class="pts"><li>Inicio: saldo, racha y horas de la semana<small>y los premios que ya te alcanzan</small></li></ul>', { at: 0, d: .3 }),
+  txt(620, 520, 850, '<ul class="pts"><li>Explorar: premios cerca, ordenados por distancia<small>la ubicación se pide solo en esta pantalla</small></li></ul>', { at: 1 }),
+  // maqueta de Figma: la versión con mapa ya está en el código, solo falta la API key
+  phone(1530, 270, 280, 'assets/explorar-mapa.png', 'Versión con mapa<br>solo falta la API key', { at: 1, d: .3 }),
+  txt(620, 700, 850, '<ul class="pts"><li>Filtro “Te alcanza”, tipos de comercio y buscador<small>todo funciona sin conexión: el catálogo vive en el teléfono</small></li></ul>', { at: 2 }),
 );
 
 S(2, 'Funcionalidades', 'Del premio al mostrador',

@@ -46,7 +46,7 @@ La primera vez, tres pantallas explican la idea y no hay nada que configurar.
 
 ## 6 · Inicio y Explorar · Valentín
 Inicio muestra el saldo, la racha y las horas de la semana, con los premios que ya te alcanzan.
-▶ En Explorar están los premios cercanos, ordenados por distancia.
+▶ En Explorar están los premios cercanos, ordenados por distancia. A la derecha está la versión con mapa: ya está programada, solo falta la clave de la API de Google Maps.
 ▶ Se filtran por lo que te alcanza o por tipo de comercio, hay buscador, y todo funciona sin conexión.
 
 ## 7 · Del premio al mostrador · Valentín
