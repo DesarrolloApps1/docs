@@ -1,4 +1,4 @@
-// Helpers para escribir slides. No cambiar salvo que el motor lo necesite.
+// Helpers para escribir slides.
 // data-at="n": aparece en el paso n · data-cls="n:clase" o "a-b:clase" · data-move="n:dx,dy"
 
 const at = (n = 0, d = 0) => `data-at="${n}" style="--d:${d}s"`;

@@ -10,7 +10,6 @@
   };
   addEventListener('resize', fit); fit();
 
-  // marca opcional: BRAND = {logo: 'assets/logo.png'}; cada slide puede llevar `who` (nombre del orador)
   const slides = SLIDES.map((s, i) => {
     const el = document.createElement('section');
     el.className = 'slide';
